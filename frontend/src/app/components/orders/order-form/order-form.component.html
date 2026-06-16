@@ -1,0 +1,91 @@
+<div class="page-container">
+  <h1>New Order</h1>
+
+  <div *ngIf="loading" class="loading-container">
+    <mat-spinner diameter="40"></mat-spinner>
+  </div>
+
+  <mat-card *ngIf="!loading" class="form-card">
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="flex-grow">
+            <mat-label>Customer</mat-label>
+            <mat-select formControlName="customer_id">
+              <mat-option *ngFor="let c of customers" [value]="c.id">
+                {{ c.first_name }} {{ c.last_name }} ({{ c.email }})
+              </mat-option>
+            </mat-select>
+            <mat-error *ngIf="form.get('customer_id')?.hasError('required')">Customer is required</mat-error>
+          </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Shipping Address</mat-label>
+          <textarea matInput formControlName="shipping_address" rows="2"></textarea>
+        </mat-form-field>
+
+        <mat-divider></mat-divider>
+
+        <div class="items-section">
+          <div class="items-header">
+            <h3>Order Items</h3>
+            <button mat-stroked-button color="primary" type="button" (click)="addItem()">
+              <mat-icon>add</mat-icon> Add Item
+            </button>
+          </div>
+
+          <div formArrayName="items">
+            <div *ngFor="let item of items.controls; let i = index" [formGroupName]="i" class="item-row">
+              <mat-form-field appearance="outline" class="product-field">
+                <mat-label>Product</mat-label>
+                <mat-select formControlName="product_id" (selectionChange)="onProductChange(i)">
+                  <mat-option *ngFor="let p of products" [value]="p.id">
+                    {{ p.name }} ({{ p.sku }})
+                  </mat-option>
+                </mat-select>
+                <mat-error>Product is required</mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="qty-field">
+                <mat-label>Qty</mat-label>
+                <input matInput formControlName="quantity" type="number" min="1"
+                       (input)="onQuantityChange(i)" />
+                <mat-error>Min 1</mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="price-field">
+                <mat-label>Unit Price</mat-label>
+                <input matInput formControlName="unit_price" type="number" />
+                <span matTextPrefix>$&nbsp;</span>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="total-field">
+                <mat-label>Line Total</mat-label>
+                <input matInput formControlName="line_total" type="number" />
+                <span matTextPrefix>$&nbsp;</span>
+              </mat-form-field>
+
+              <button mat-icon-button color="warn" type="button" (click)="removeItem(i)"
+                      [disabled]="items.length <= 1">
+                <mat-icon>remove_circle</mat-icon>
+              </button>
+            </div>
+          </div>
+
+          <div class="order-total">
+            <span class="total-label">Order Total:</span>
+            <span class="total-value">{{ getOrderTotal() | currency }}</span>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button mat-button type="button" routerLink="/orders">Cancel</button>
+          <button mat-raised-button color="primary" type="submit" [disabled]="saving">
+            {{ saving ? 'Creating...' : 'Create Order' }}
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

@@ -1,0 +1,18 @@
+/* You can add global styles to this file, and also import other style files */
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+// Material table improvements
+.mat-mdc-table {
+  width: 100%;
+}
+
+.mat-mdc-row:hover {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+// Snackbar
+.mat-mdc-snack-bar-container {
+  margin-bottom: 16px !important;
+}

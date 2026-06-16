@@ -1,0 +1,21 @@
+# -----------------------------------------------
+# Terraform Variable Values
+# Copy this file to terraform.tfvars and fill in
+# your actual values before running terraform apply.
+# -----------------------------------------------
+
+# Azure resource group name
+resource_group_name = "rg-mysql-demo"
+
+# Azure region
+location = "eastus"
+
+# MySQL administrator credentials
+mysql_admin_username = "mysqladmin"
+mysql_admin_password = "REPLACE_WITH_STRONG_PASSWORD"
+
+# Your public IP address (used for firewall rule)
+client_ip_address = "0.0.0.0"
+
+# Environment tag
+environment_tag = "demo"

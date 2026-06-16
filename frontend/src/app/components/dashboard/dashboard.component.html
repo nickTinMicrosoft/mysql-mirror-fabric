@@ -1,0 +1,90 @@
+<div class="dashboard-container">
+  <h1>Dashboard</h1>
+
+  <div class="stats-cards">
+    <mat-card class="stat-card" [routerLink]="['/customers']">
+      <mat-card-content>
+        <div class="stat-icon">
+          <mat-icon>people</mat-icon>
+        </div>
+        <div class="stat-info">
+          <span class="stat-value">{{ totalCustomers }}</span>
+          <span class="stat-label">Total Customers</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card" [routerLink]="['/products']">
+      <mat-card-content>
+        <div class="stat-icon products">
+          <mat-icon>inventory_2</mat-icon>
+        </div>
+        <div class="stat-info">
+          <span class="stat-value">{{ totalProducts }}</span>
+          <span class="stat-label">Total Products</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card" [routerLink]="['/orders']">
+      <mat-card-content>
+        <div class="stat-icon orders">
+          <mat-icon>shopping_cart</mat-icon>
+        </div>
+        <div class="stat-info">
+          <span class="stat-value">{{ totalOrders }}</span>
+          <span class="stat-label">Total Orders</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <mat-card class="recent-orders-card">
+    <mat-card-header>
+      <mat-card-title>Recent Orders</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div *ngIf="loading" class="loading-container">
+        <mat-spinner diameter="40"></mat-spinner>
+      </div>
+
+      <div *ngIf="!loading && recentOrders.length === 0" class="empty-state">
+        <mat-icon>receipt_long</mat-icon>
+        <p>No orders yet</p>
+      </div>
+
+      <table mat-table [dataSource]="recentOrders" *ngIf="!loading && recentOrders.length > 0" class="full-width">
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef>Order #</th>
+          <td mat-cell *matCellDef="let order">{{ order.id }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="customer">
+          <th mat-header-cell *matHeaderCellDef>Customer</th>
+          <td mat-cell *matCellDef="let order">{{ getCustomerName(order) }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="date">
+          <th mat-header-cell *matHeaderCellDef>Date</th>
+          <td mat-cell *matCellDef="let order">{{ order.order_date | date:'shortDate' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>Status</th>
+          <td mat-cell *matCellDef="let order">
+            <span class="status-chip status-{{ order.status }}">{{ order.status }}</span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="total">
+          <th mat-header-cell *matHeaderCellDef>Total</th>
+          <td mat-cell *matCellDef="let order">{{ order.total_amount | currency }}</td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"
+            [routerLink]="['/orders']" class="clickable-row"></tr>
+      </table>
+    </mat-card-content>
+  </mat-card>
+</div>

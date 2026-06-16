@@ -1,0 +1,64 @@
+@import '../../../../styles-shared';
+
+.flex-grow {
+  flex: 1;
+}
+
+.items-section {
+  margin-top: 24px;
+}
+
+.items-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+
+  h3 {
+    margin: 0;
+    font-weight: 500;
+  }
+}
+
+.item-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.product-field {
+  flex: 3;
+}
+
+.qty-field {
+  flex: 1;
+  min-width: 80px;
+}
+
+.price-field,
+.total-field {
+  flex: 1.5;
+  min-width: 120px;
+}
+
+.order-total {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  margin-top: 8px;
+  border-top: 2px solid #e0e0e0;
+}
+
+.total-label {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.total-value {
+  font-size: 24px;
+  font-weight: 600;
+  color: #3f51b5;
+}
