@@ -26,6 +26,9 @@ dist/
 .env
 *.pem
 
+# Copilot conversation context
+.copilot-conversation.md
+
 # OS
 .DS_Store
 Thumbs.db
