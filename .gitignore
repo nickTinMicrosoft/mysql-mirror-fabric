@@ -29,7 +29,9 @@ dist/
 # Copilot conversation context
 .copilot-conversation.md
 
+# Internal docs (uncomment to exclude from repo)
+# docs/PM_Project_Document.docx
+
 # OS
 .DS_Store
 Thumbs.db
-docs/
